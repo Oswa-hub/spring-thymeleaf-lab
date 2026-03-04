@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Home</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div>
+          <h1 class="title">Home</h1>
+          <p class="subtitle" th:text="${message}">Welcome…</p>
+        </div>
+        <div class="nav">
+          <a class="btn btn-primary" th:href="@{/students/list}">Students</a>
+          <a class="btn" th:href="@{/students/register}">Register</a>
+          <a class="btn" th:href="@{/students/dashboard}">Dashboard</a>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="grid grid-2">
+        <div class="card" style="background: rgba(255,255,255,.03);">
+          <h3 style="margin-top:0;">Features</h3>
+          <ul class="muted">
+            <li>List + Search (Name / Major)</li>
+            <li>Delete students</li>
+            <li>Dashboard (stats by major)</li>
+            <li>Validation with custom messages</li>
+          </ul>
+        </div>
+
+        <div class="card" style="background: rgba(255,255,255,.03);">
+          <h3 style="margin-top:0;">Quick actions</h3>
+          <p class="muted">Choose an action:</p>
+          <div class="nav">
+            <a class="btn btn-primary" th:href="@{/students/register}">+ Add student</a>
+            <a class="btn" th:href="@{/students/list}">View list</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

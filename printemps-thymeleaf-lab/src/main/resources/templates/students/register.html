@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+
+      <div class="header">
+        <div>
+          <h1 class="title">Register Student</h1>
+          <p class="subtitle">Add a new student (validation enabled)</p>
+        </div>
+        <div class="nav">
+          <a class="btn" th:href="@{/students/list}">Back to list</a>
+          <a class="btn" th:href="@{/}">Home</a>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <form th:action="@{/students/register}" th:object="${student}" method="post" class="grid">
+
+        <div>
+          <label>Name</label><br>
+          <input class="input" type="text" th:field="*{name}" placeholder="e.g., Ahmed" />
+          <div class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Name error</div>
+        </div>
+
+        <div>
+          <label>Email</label><br>
+          <input class="input" type="email" th:field="*{email}" placeholder="e.g., ahmed@gmail.com" />
+          <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email error</div>
+        </div>
+
+        <div>
+          <label>Major (Filière)</label><br>
+
+          <select class="input" th:field="*{major}">
+            <option value="">-- Choose Major --</option>
+            <option th:each="m : ${majors}" th:value="${m}" th:text="${m}">Major</option>
+          </select>
+
+          <div class="error" th:if="${#fields.hasErrors('major')}" th:errors="*{major}">Major error</div>
+        </div>
+
+        <div class="nav">
+          <button class="btn btn-primary" type="submit">Save</button>
+          <a class="btn" th:href="@{/students/list}">Cancel</a>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</body>
+</html>

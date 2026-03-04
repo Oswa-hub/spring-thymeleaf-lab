@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Students</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+
+      <div class="header">
+        <div>
+          <h1 class="title">Students</h1>
+          <p class="subtitle">List / Search / Delete</p>
+        </div>
+        <div class="nav">
+          <a class="btn btn-primary" th:href="@{/students/register}">+ Register</a>
+          <a class="btn" th:href="@{/students/dashboard}">Dashboard</a>
+          <a class="btn" th:href="@{/}">Home</a>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <!-- Search -->
+      <form th:action="@{/students/list}" method="get"
+            class="grid" style="grid-template-columns: 1fr auto auto; align-items:center;">
+        <input class="input" type="text" name="q"
+               th:value="${q}"
+               placeholder="Search by name or major (e.g., ali / informatique)" />
+        <button class="btn btn-primary" type="submit">Search</button>
+        <a class="btn" th:href="@{/students/list}">Reset</a>
+      </form>
+
+      <div class="hr"></div>
+
+      <p th:if="${students.empty}" class="muted">No students found.</p>
+
+      <table th:unless="${students.empty}" class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Major</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="s : ${students}">
+            <td><span class="badge" th:text="${s.id}">1</span></td>
+            <td th:text="${s.name}">Name</td>
+            <td th:text="${s.email}">Email</td>
+            <td><span class="badge" th:text="${s.major}">Major</span></td>
+            <td>
+              <form th:action="@{/students/delete/{id}(id=${s.id})}" method="post" style="display:inline;">
+                <input type="hidden" name="q" th:value="${q}" />
+                <button class="btn btn-danger" type="submit"
+                        onclick="return confirm('Delete this student?')">
+                  Delete
+                </button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <script>
+    const input = document.querySelector('input[name="q"]');
+    if (input) {
+      let t;
+      input.addEventListener('input', () => {
+        clearTimeout(t);
+        t = setTimeout(() => {
+          input.form.submit();
+        }, 400);
+      });
+    }
+  </script>
+</body>
+</html>
